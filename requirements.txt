@@ -1,0 +1,17 @@
+# Tested with Python 3.11 and these versions.
+# Install torch and torchvision first, from https://pytorch.org, for your CUDA version.
+torch==2.4.1
+torchvision==0.19.1
+segmentation-models-pytorch==0.5.0
+timm==1.0.27
+albumentations==2.0.8
+opencv-python-headless==4.13.0.92
+rasterio==1.4.4
+pyproj==3.7.2
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.0
+requests==2.34.2
+
+# optional, only for train.py --mlflow
+# mlflow==3.13.0
