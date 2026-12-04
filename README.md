@@ -21,7 +21,7 @@ season has been), which rescales the deepest encoder features (FiLM).
 data/
   images/                 Sentinel-1 scenes (.tif), not included, see "Data"
   masks/                  ice/water reference masks (.tif), not included
-  pairs.json              which masks go with which image (83 pairs)
+  pairs.json              which masks go with which image
   weather/grid/           daily weather of every Open-Meteo grid cell near the river
 splits/
   bsearch.json            the searched train/val/test split ("best split" in the paper)
@@ -63,7 +63,7 @@ access once.
 
 The images and masks are not part of this repository. They are on Zenodo:
 https://doi.org/10.5281/zenodo.24804495 (this link always opens the newest version; version 1.0 holds the 12 test scenes of
-the best split; the full set of 83 scenes follows as a new version). Unzip
+the best split; the full set of 74 scenes used in the paper follows as a new version). Unzip
 `images.zip` and `masks.zip` into `data/`, so the files land in `data/images` and
 `data/masks`. Subfolders are fine, files are found by name.
 
