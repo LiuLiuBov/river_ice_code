@@ -62,7 +62,7 @@ access once.
 ## Data
 
 The images and masks are not part of this repository. They are on Zenodo:
-https://doi.org/10.5281/zenodo.24804496 (version 1.0 holds the 12 test scenes of
+https://doi.org/10.5281/zenodo.24804495 (this link always opens the newest version; version 1.0 holds the 12 test scenes of
 the best split; the full set of 83 scenes follows as a new version). Unzip
 `images.zip` and `masks.zip` into `data/`, so the files land in `data/images` and
 `data/masks`. Subfolders are fine, files are found by name.
