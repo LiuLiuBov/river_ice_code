@@ -1,0 +1,15 @@
+{
+  "title": "Code for: River Ice Segmentation on the St. Lawrence River from Sentinel-1 SAR",
+  "upload_type": "software",
+  "description": "<p>Code for the paper <em>River Ice Segmentation on the St. Lawrence River from Sentinel-1 SAR</em> (Poliakova, Scott and Sudom, submitted to Earth System Science Data). It prepares the Sentinel-1 scenes and optical reference masks, trains a U-Net with and without FiLM weather conditioning, and evaluates the models on whole scenes. The daily Open-Meteo weather series used for the weather vector are included. The images and masks are on Zenodo: <a href=\"https://doi.org/10.5281/zenodo.24804495\">https://doi.org/10.5281/zenodo.24804495</a>.</p>",
+  "creators": [
+    {"name": "Poliakova, Liubov", "affiliation": "University of Waterloo"},
+    {"name": "Scott, K. Andrea", "affiliation": "University of Waterloo"},
+    {"name": "Sudom, Denise", "affiliation": "National Research Council Canada"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["river ice", "Sentinel-1", "synthetic aperture radar", "St. Lawrence River", "semantic segmentation", "U-Net", "FiLM", "deep learning"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24804495", "relation": "isSupplementTo", "resource_type": "dataset", "scheme": "doi"}
+  ]
+}
