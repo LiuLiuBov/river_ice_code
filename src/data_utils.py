@@ -3,6 +3,7 @@
 All rasters are EPSG:32618. Masks are merged and cropped to their labelled
 bounding box at 10 m, and the SAR image is warped onto that grid.
 
+Images: 2 bands, linear Gamma0, band 1 = VV (co-pol), band 2 = VH (cross-pol), NaN = no data.
 Mask values: 0 = water, 1 = ice, 2 = other, 255 = nodata.
 """
 
@@ -19,9 +20,6 @@ from rasterio.windows import Window, transform as window_transform
 MASK_NODATA = 255
 TARGET_RES = (10.0, 10.0)
 
-# SNAP writes the calibrated bands alphabetically: Beta0 (1,2), Gamma0 (3,4), Sigma0 (5,6).
-# Inside each block 1SDV is [VH, VV] and 1SDH is [HH, HV].
-CALIB_BLOCK_START = {"Beta0": 1, "Gamma0": 3, "Sigma0": 5}
 
 
 def load_pairs(pairs_json):
@@ -45,10 +43,10 @@ def _labelled_bbox(mask):
     return int(r0), int(r1), int(c0), int(c1)
 
 
-def load_pair(pair, images_dir, masks_dir, n_bands=6):
+def load_pair(pair, images_dir, masks_dir, n_bands=2):
     """Return (sar, label, transform, crs) on the labelled bbox of the merged masks.
 
-    sar:   (n_bands, H, W) float32, NaN where the image has no data
+    sar:   (2, H, W) float32 linear Gamma0 [VV, VH], NaN where the image has no data
     label: (H, W) uint8 mask values
     transform, crs: georeference of that grid
     """
@@ -85,21 +83,6 @@ def load_pair(pair, images_dir, masks_dir, n_bands=6):
     return sar, label, transform, crs
 
 
-def pol_band_indices(image_name, calibration):
-    """1-based (co-pol, cross-pol) band indices for this image."""
-    start = CALIB_BLOCK_START[calibration]
-    if "1SDV" in image_name:
-        return start + 1, start
-    if "1SDH" in image_name:
-        return start, start + 1
-    raise ValueError(f"cannot tell the polarisation mode of {image_name}")
-
-
-def _mean_db(band):
-    pos = np.isfinite(band) & (band > 0)
-    return float(np.mean(10.0 * np.log10(band[pos]))) if pos.any() else float("-inf")
-
-
 def to_db(band):
     out = np.full(band.shape, np.nan, dtype=np.float32)
     pos = np.isfinite(band) & (band > 0)
@@ -107,14 +90,9 @@ def to_db(band):
     return out
 
 
-def build_channels(sar, image_name, calibration="Gamma0"):
+def build_channels(sar):
     """(3, H, W) float32: co-pol dB, cross-pol dB, co - cross dB."""
-    co_b, cross_b = pol_band_indices(image_name, calibration)
-    co, cross = sar[co_b - 1], sar[cross_b - 1]
-    # co-pol is always the brighter one; this catches exports with swapped band groups
-    if _mean_db(co) < _mean_db(cross):
-        co, cross = cross, co
-    co, cross = to_db(co), to_db(cross)
+    co, cross = to_db(sar[0]), to_db(sar[1])
     return np.stack([co, cross, co - cross]).astype(np.float32)
 
 

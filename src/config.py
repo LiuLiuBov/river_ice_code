@@ -37,7 +37,6 @@ class Config:
     weather_features: tuple = ()
 
     # inputs: [co-pol dB, cross-pol dB, co - cross dB]
-    calibration: str = "Gamma0"         # Beta0 | Gamma0 | Sigma0
     in_channels: int = 3
     fill_dots_max_px: int = 32          # fill tiny unlabelled specks in the masks
 

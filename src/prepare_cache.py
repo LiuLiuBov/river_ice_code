@@ -67,7 +67,7 @@ def main():
             print(f"  [skip] {e}")
             skipped += 1
             continue
-        chans = build_channels(sar, img, cfg.calibration)
+        chans = build_channels(sar)
         target, valid = target_and_valid(label, sar, chans, cfg.fill_dots_max_px)
         wfield = weather.field(weather.scene_date(img), transform, crs, valid.shape)
         np.savez_compressed(out, channels=chans, target=target.astype(np.uint8),

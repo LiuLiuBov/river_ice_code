@@ -61,15 +61,16 @@ access once.
 
 ## Data
 
-The images and masks are not part of this repository. Download them from
-[DATASET LINK / DOI] and copy them into `data/images` and `data/masks`. Subfolders
-are fine, files are found by name.
+The images and masks are not part of this repository. They are on Zenodo:
+https://doi.org/10.5281/zenodo.24804496 (version 1.0 holds the 12 test scenes of
+the best split; the full set of 83 scenes follows as a new version). Unzip
+`images.zip` and `masks.zip` into `data/`, so the files land in `data/images` and
+`data/masks`. Subfolders are fine, files are found by name.
 
-- **Images**: Sentinel-1 IW GRD, 1SDV, calibrated and terrain-corrected in SNAP,
-  EPSG:32618, 10 m pixels, six bands in SNAP's order: Beta0 VH, Beta0 VV, Gamma0 VH,
-  Gamma0 VV, Sigma0 VH, Sigma0 VV. Only Gamma0 is used. The file names keep the
-  Sentinel-1 product name, because the date and the polarisation mode are read
-  from it.
+- **Images**: Sentinel-1 IW GRD (1SDV), calibrated and terrain-corrected in SNAP,
+  EPSG:32618, 10 m pixels. Two float32 bands of linear Gamma0: band 1 = VV,
+  band 2 = VH, NaN where there is no data. The file names keep the Sentinel-1
+  product name, because the date is read from it.
 - **Masks**: single-band uint8 GeoTIFFs in EPSG:32618 with 0 = water, 1 = ice,
   2 = other, 255 = no data. Sentinel-2 masks carry the date and the MGRS tile in
   the name (`..._20170218T160351_..._T18TWQ_...`); Landsat masks keep the Landsat
